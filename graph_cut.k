@@ -1,7 +1,7 @@
 namespace graph_cut;
 
 import std;
-import .internal.core;
+import .internal.graph_cut_core;
 
 struct CutResult {
     ok:           bool = false,
@@ -23,7 +23,7 @@ fn min_cut(cap: const i64[:], n: i64, src: i64, sink: i64) -> CutResult {
     for i in 0..64 { res[i] = cap[i]; }
     var parent: i64[8] = [-1; 8];
     var flow:   i64    = 0;
-    while core::bfs_path(res[..], n, src, sink, parent[..]) {
+    while graph_cut_core::bfs_path(res[..], n, src, sink, parent[..]) {
         var b: i64 = 1000000;
         var v = sink;
         while v != src {
