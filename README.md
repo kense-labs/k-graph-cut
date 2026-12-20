@@ -1,6 +1,6 @@
 # k-graph-cut
 
-K0771 · 最小割 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0771 · 最小割 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 s-t 最小割求解器，基于最大流饱和残留网络 BFS 划分源侧可达集 S，返回精确最小割容量与源侧节点数。
 
@@ -11,7 +11,7 @@ s-t 最小割求解器，基于最大流饱和残留网络 BFS 划分源侧可�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import graph_cut;`：
 
 ```sh
-k add kense-labs/k-graph-cut --version "^0.1.0"
+k add kense-labs/k-graph-cut --version "^0.1.1"
 k lock
 k audit
 ```
