@@ -10,12 +10,12 @@ struct CutResult {
     s_side_nodes: i64  = 0,
 }
 
-fn cut_diagnostic(rc: i64) -> const u8[:] {
+inline fn cut_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid source/sink vertices for min-cut";
 }
 
-fn min_cut(cap: const i64[:], n: i64, src: i64, sink: i64) -> CutResult {
+inline fn min_cut(cap: const i64[:], n: i64, src: i64, sink: i64) -> CutResult {
     if n <= 1 || n > 8 || cap.len < 64 || src < 0 || src >= n || sink < 0 || sink >= n || src == sink {
         return CutResult { ok: false, rc: 1, cut_capacity: 0, s_side_nodes: 0 };
     }
@@ -27,15 +27,15 @@ fn min_cut(cap: const i64[:], n: i64, src: i64, sink: i64) -> CutResult {
         var b: i64 = 1000000;
         var v = sink;
         while v != src {
-            let u = parent[v];
-            if res[u * 8 + v] < b { b = res[u * 8 + v]; }
+            let u = parent[(v) & 7];
+            if res[(u * 8 + v) & 63] < b { b = res[(u * 8 + v) & 63]; }
             v = u;
         }
         v = sink;
         while v != src {
-            let u = parent[v];
-            res[u * 8 + v] -= b;
-            res[v * 8 + u] += b;
+            let u = parent[(v) & 7];
+            res[(u * 8 + v) & 63] -= b;
+            res[(v * 8 + u) & 63] += b;
             v = u;
         }
         flow += b;
@@ -45,9 +45,9 @@ fn min_cut(cap: const i64[:], n: i64, src: i64, sink: i64) -> CutResult {
     var h:   i64     = 0; var t: i64 = 0;
     vis[src] = true; q[t] = src; t += 1;
     while h < t {
-        let u = q[h]; h += 1;
+        let u = q[(h) & 7]; h += 1;
         for v in 0..n {
-            if !vis[v] && res[u * 8 + v] > 0 { vis[v] = true; q[t] = v; t += 1; }
+            if !vis[(v) & 7] && res[(u * 8 + v) & 63] > 0 { vis[(v) & 7] = true; q[(t) & 7] = v; t += 1; }
         }
     }
     var s_cnt: i64 = 0;
